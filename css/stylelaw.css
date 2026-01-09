@@ -1,0 +1,970 @@
+/* variables css */
+:root{
+    --color-bg-body: #FFFFFF;
+    --color-primario-header:#19695F;
+    --color-secundario-fondos: #F7F7F7;
+    --color-terciario-inputformulario: #1F6D64;
+    --color-texto-general: #666666;
+    --color-texto-enfondo: #FFFFFF;
+    --color-bordes-formulario:#00AE42;
+    --color-animacionhover-btn: #00AE42;
+    --transicion-animacion-btn: all 0.3s ease-in-out;
+    --color-bg-cards: #F1F1F1;
+    --radius: 10px;
+    /* --color- */
+}
+
+
+*{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Opcional pero muy útil */
+}
+
+
+html{
+    width: 100%;
+}
+body{
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--color-bg-body);
+    min-height: 200vh;
+}
+
+main{
+    margin-top: 30px;
+}
+
+/* ===========INDEXLAW========== */
+.navbar{
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+}
+
+.navbar .nav-link{
+    color: var(--color-secundario-fondos);
+    padding: 0.5rem 0.8rem;
+    transition: var(--transicion-animacion-btn);
+    border-radius: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+.navbar .nav-link:hover{
+    background-color: var(--color-animacionhover-btn);
+    color: var(--color-texto-enfondo);
+    border: 5px;
+
+}
+
+.navbar .nav-link .active{
+    background-color: var(--color-animacionhover-btn);
+    color: var(--color-texto-enfondo);
+}
+
+.nav-link.active{
+    border-bottom: 5px solid var(--color-animacionhover-btn);
+    padding-bottom: 5px;
+}
+.logo-header{
+    width: 95px;
+    margin-top: 10px;
+}
+
+.logo-titulo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--color-secundario-fondos);
+    font-family:'Courier New', Courier, monospace;
+    font-size: 1.2rem;
+}
+
+/* REDES SOCIALES HOVER */
+.navbar a:hover .bi-facebook{
+    color: blue;
+}
+
+.navbar a:hover .bi-instagram{
+    color: rgb(232, 59, 115);
+}
+
+.navbar a:hover .bi-whatsapp{
+    color: #00AE42;
+}
+
+.navbar a:hover .bi-tiktok{
+    color: #0c0c0c;
+}
+
+.navbar a:hover .bi-twitter{
+    color: #508fee;
+}
+
+/* hero-fondo */
+.hero-firma{
+    background-image: url(../image/herolaw.jpeg);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    padding: 2rem;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.hero-fondo{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(13, 27, 42, 0.5);
+    z-index: 1;
+}
+
+.hero-textos{
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    text-align: center;
+}
+
+.hero-textos h1{
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-texto-enfondo);
+}
+
+.hero-textos p{
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: var(--color-texto-enfondo);
+    text-align: justify;
+
+}
+
+.hero-textos a {
+    color: var(--color-texto-enfondo);
+    background-color: var(--color-primario-header);
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: var(--transicion-animacion-btn);
+}
+
+.hero-textos a:hover{
+    color: var(--color-texto-enfondo);
+    background-color: var(--color-animacionhover-btn);
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    border-radius: 5px;
+}
+
+
+.contenedor-parrafo{
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+.parrafo p{
+    text-align: justify;
+}
+
+.parrafo{
+    padding-right: 0.5rem;
+}
+.nuestra-firma h2{
+    text-align: center;
+    text-decoration: underline;
+    color: black;
+    margin-top: 20px;
+}
+
+.contenedor-parrafo a{
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #19695F;
+    font-weight: 500;
+}
+
+.contenedor-parrafo a:hover{
+   text-decoration: underline;
+}
+
+.contenedor-imagen img{
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    display: block;
+}
+
+
+/* CONTENIDO ESPECIALIDADES DE LITIGACION */
+.especialidades{
+    background-image: url(../image/fondo-especialidades.jpeg);
+    height: 100%;
+    text-align: center;
+    color: var(--color-secundario-fondos);
+    margin-top: 55px;
+}
+
+
+/* tarjetas */
+
+.grid-especialidades{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 0 2rem;
+    margin-top: 2rem;
+    /* margin-bottom: 2rem; */
+
+}
+
+.card{
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--color-bg-cards);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+    margin-bottom: 2rem;
+}
+
+/* medidas de img */
+.card img{
+    width: 100%;
+    height: 75%;
+    border-radius: var(--radius);
+    
+}
+
+.card a{
+    display: block;
+    text-align: center;
+    margin-top: 0.2rem;
+    color: #19695F;
+    font-size: 1.2rem;
+    Text-decoration: none;
+
+}
+
+.card a:hover{
+    Text-decoration-line: underline;
+    color: #00AE42;
+}
+
+.btn-card{
+    background-color: #1F6D64;
+    margin: 1rem auto;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    color: var(--color-secundario-fondos);
+    border-radius: var(--radius);
+    border: 1PX solid var(--color-terciario-inputformulario);
+}
+
+.btn-card:hover{
+    background-color: var(--color-animacionhover-btn);
+    border: 5px solid var(--color-animacionhover-btn);
+}
+
+
+/* FOOTER */
+
+.footer{
+    margin-top: 55px;
+    background: var(--color-primario-header);
+    padding: 4rem 2rem 2rem;
+    color: #FFFFFF;
+}
+
+.footer .contenedor-interno{
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 0.6fr;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.footer-informativo h2{
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.footer-informativo p{
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+
+}
+
+.footer-informativo i{
+    margin-right: 0.5rem;
+    color: white;
+}
+.formulario-contacto{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+}
+
+.formulario-contacto .fila{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+
+}
+
+.formulario-contacto input, .formulario-contacto textarea{
+    background-color: #037969;
+    font-size: 1rem;
+    border: 1px solid var(--color-bg-body);
+    padding: 0.8rem;
+    color: var(--color-texto-enfondo);
+    box-shadow: none;
+    outline: none;
+}
+.formulario-contacto input::placeholder, .formulario-contacto textarea::placeholder{
+    color: #a19f9f;
+
+}
+
+
+.formulario-contacto button{
+    background-color: var(--color-terciario-inputformulario);
+    border: 1px solid var(--color-bordes-formulario);
+    color: var(--color-secundario-fondos);
+    padding: 0.5rem 1rem;
+}
+
+.formulario-contacto .btn-submit{
+    border: 1px solid var(--color-bordes-formulario);
+    transition: var(--transicion-animacion-btn);
+
+}
+
+.formulario-contacto .btn-submit:hover{
+    background-color: var(--color-animacionhover-btn);
+    transition: var(--transicion-animacion-btn);
+}    
+
+
+/* redes sociales footer */
+.redes-sociales-footer{
+    display: flex;
+    justify-content: end;
+    gap: 1rem;
+}
+
+
+.redes-sociales-footer a {
+    color: white;
+    transition: color 0.3s ease, transfor 0.2s ease;
+}
+
+.redes-sociales-footer a:hover .fa-whatsapp{
+    color: #00AE42;
+}
+.redes-sociales-footer a:hover .fa-facebook-f{
+    color: #1877f2;
+}
+
+.redes-sociales-footer a:hover .fa-tiktok{
+    color: black;
+}
+.redes-sociales-footer a:hover .fa-x-twitter{
+    color: black;
+}
+
+/* footer derechos reservado */
+.derechos-reservados{
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
+
+
+/* ===========NUESTRO EQUIPO========== */
+.hero-equipo{
+    background-image: url(../image/HERO-NUESTRAFIRMA.jpeg);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    height: 120vh;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center top;
+    overflow: hidden;
+}
+
+/* caja contenedor para los textos en hero */
+.hero-textos-equipo{
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    text-align: center;    
+}
+
+.hero-textos-equipo h3{
+    font-size: 1.8rem;
+    margin-top: 2.9rem;
+    color: var(--color-texto-enfondo);
+    margin-bottom: 1rem;
+}
+
+
+.hero-textos-equipo a {
+    color: var(--color-texto-enfondo);
+    background-color: var(--color-primario-header);
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: var(--transicion-animacion-btn);
+    display:inline-block;
+}
+
+
+
+.hero-textos-equipo a:hover{
+    background-color: var(--color-animacionhover-btn);
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    border-radius: 5px;
+    color: var(--color-texto-enfondo);
+}
+
+
+.equipo-contenido{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.equipo-texto {
+    flex: 1;
+}
+ .equipo-texto p{
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    color: var(--color-texto-general);
+    text-align: justify;
+ }
+
+ .equipo-imagen{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+ }
+.equipo-imagen img{
+    max-width: 100%;
+    height: 400px;
+    border-radius: 6px;
+
+}
+
+/* ==========ESPCIALIDADES DE LITIGIO======== */
+/* grid base en layout-prepara rejillas*/
+.especialidad-litigio{
+    max-width: 1200px;
+    margin: auto;
+    padding: 4rem 1.5rem;
+    display: grid;
+    gap: 0rem;
+}
+
+.especialidad-card{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+}
+
+.especialidad-imagen{
+    width: 100%;
+    height:100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.especialidad-imagen img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.especialidad-contenido{
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.index-h2 {
+    margin-top: 50px;
+    font-size: 2rem;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.especialidad-contenido h3{
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.especialidad-lista{
+    margin-top: 1.5rem;
+    list-style: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .5s ease;
+}
+
+.especialidad-card:hover .especialidad-lista{
+    max-height: 400px;
+
+}
+
+.especialidad-lista li{
+    margin-bottom: 0.3rem;
+}
+
+.especialidad-lista a{
+    text-decoration: none;
+    color: var(--color-texto-general);
+    font-size: 1.2rem;
+}
+
+.especialidad-lista a:hover{
+    color: var(--color-bordes-formulario);
+}
+
+/* ==========BLOG=========== */
+.blog{
+    padding: 4rem 1;
+    max-width: 1200px;
+    padding: 3rem 1.5rem;
+    margin-left: 45px;
+    background-color: var(--color-bg-body);
+}
+/* grid base */
+.titulo-blog{
+    text-align: center;
+    text-decoration: underline;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+
+.blog-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+/* BLOG posicion y medidas de tarjeta */
+.blog-tarjeta{
+    position: relative;
+    overflow: hidden;
+    height: 250px;
+}
+
+.blog-tarjeta img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 25;
+}
+
+.blog-overlay{
+    position: absolute;
+    inset: 0;
+    background-color: rgba(13, 27, 42, 0.5);
+    color: #fff;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.blog-fecha{
+    font-size: 0.8rem;
+    color: #F7F7F7;
+    margin-bottom: 1rem;
+}
+
+.blog-overlay a{
+    font-size: 1.2rem;
+    line-height: 1.6rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: #FFFFFF;
+    opacity: 0.85rem;
+    z-index: 100;
+    text-align: justify;
+}
+
+/* ==========CONTACTO======== */
+
+.hero{
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.seccion-hero-contacto{
+    background-image: url(../image/CONTACTO-IMAGEN.jpeg);
+    background-position: center 15%;
+}
+
+.hero-overlay-contacto{
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1;
+}
+
+.hero-contenido-contacto{
+    position: relative;
+    z-index: 10;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+/* seccion contacto formulario vacio */
+/* CONTACTOseccion mapa direccion */
+.seccion-contacto{
+    padding: 4rem 1rem;
+}
+
+.contenedor-contacto{
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* dos columnas */
+    gap: 2rem;
+    align-items: center;
+}
+
+.contacto-titulo h2{
+    font-size: 1.6rem;
+    line-height: 1.4;
+}
+
+.mapa-contacto{
+    width: 100%;
+    height: 350px;
+}
+
+.mapa-contacto iframe{
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.contacto-formulario{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.fila-contacto{
+    display: flex;
+    gap: 1rem;
+}
+
+.contacto-formulario input, .contacto-formulario textarea{
+    width: 100%;
+    padding: 0.9rem;
+    border: 1px solid black;
+    font-size: 1rem;
+}
+
+.btn-submit-contacto{
+    align-self: flex-center;
+    border: 1px solid black;
+    font-size: 1rem;
+}
+
+.btn-submit-contacto:hover{
+    font-size: 1.5rem;
+
+}
+
+/* ================
+BOTON IR HACIA ARRIBA
+===================== */
+#btn-arriba{
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50px;
+    border: none;
+    background-color: var(--color-animacionhover-btn);
+    color: #fff;
+    font-weight: 500;
+    font-size: 20px;
+    cursor:pointer;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.9);
+    transition: var(--transicion-animacion-btn);
+}
+
+#btn-arriba:hover{
+    background-color: var(--color-primario-header);
+}
+
+#btn-arriba.mostrar{
+    display: block;
+}
+
+/* ==============================
+   CARRUSEL
+   ============================== */
+
+#carouselEspecialidades {
+    width: 100%;
+    margin: 0;
+    position: relative;
+}
+
+/* Quita cualquier límite de ancho */
+#carouselEspecialidades .carousel-inner {
+    width: 100%;
+}
+
+/* IMÁGENES GRANDES */
+#carouselEspecialidades .carousel-item img {
+    width: 100%;
+    height: 80vh;          /* ocupa casi toda la pantalla */
+    min-height: 500px;     /* imagen en pantalla completa */
+    object-fit: cover;    /* sin deformar */
+    display: block;
+}
+
+/* Indicadores y flechas visibles */
+#carouselEspecialidades .carousel-control-prev,
+#carouselEspecialidades .carousel-control-next,
+#carouselEspecialidades .carousel-indicators {
+    z-index: 50;
+}
+.carousel-titulo{
+    text-align: center;
+    text-decoration: underline;
+
+}
+.icono {
+    text-align: center;
+    justify-content: center;
+}
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+/* Tablets */
+@media (max-width: 992px) {
+    #carouselEspecialidades .carousel-item img {
+        height: 60vh;
+        min-height: 380px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 576px) {
+    #carouselEspecialidades .carousel-item img {
+        height: 50vh;
+        min-height: 280px;
+    }
+}
+/* ============@MEDIAS QUIERI PARA DISEÑO RESPONSIVO */
+
+/* TabletAS */
+@media (max-width: 992px) {
+    #carouselEspecialidades .carousel-item img {
+        height: 350px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 576px) {
+    #carouselEspecialidades {
+        margin: 2rem auto;
+    }
+
+    #carouselEspecialidades .carousel-item img {
+        height: 250px;
+    }
+}
+
+
+/* ESPECIALIDADES DE LITIGIO  grid especiaalidades*/
+@media (max-width: 768px){
+
+    .especialidad-card{
+        grid-template-columns: 1fr; /* se aplian todos en movil */
+    }
+
+    .especialidad-contenido{
+        padding: 2rem 1.5rem;
+        text-align: center;
+        order: 1;
+    }
+
+    .especialidad-imagen{
+        order: 2;
+        height: 220px;
+    }
+
+    .especialidad-imagen img{
+        object-position: center;
+    }
+
+    /* LA LISTA SIEMPRE VISIBLE EN MÓVIL */
+    .especialidad-lista{
+        max-height: none;
+        overflow: visible;
+    }
+
+}
+/* BLOG tarjetas blog */
+@media (max-width: 992px){
+    .blog-grid{
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media (max-width: 576px){
+    .blog-grid{
+        grid-template-columns: 1fr;
+    }
+    .blog-overlay a{
+        font-size: 1rem;
+    }
+}
+/* CONTACTO mapa direccion */
+@media (max-width: 768px){
+    .contenedor-contacto{
+        grid-template-columns: 1fr; /* UNA sola columna */
+        text-align: center;
+    }
+
+    .contacto-titulo h2{
+        font-size: 1.3rem;
+    }
+
+    .mapa-contacto{
+        height: 300px;
+    }
+}
+
+/* CONTACTO hero  */
+@media (max-width: 768px){
+    .seccion-hero-contacto{
+        background-position: center 10%;
+    }
+}
+/* INDEXLAW MAIN */
+@media (max-width: 768px) {
+
+.contenedor-parrafo {
+    grid-template-columns: 1fr; /*una sola columna para movil*/
+    text-align: center;
+    }
+
+.contenedor-imagen {
+    margin-top: 1.5rem;
+    }
+
+.contenedor-imagen img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: auto;
+    display: block;
+    }
+}
+/* FOOTER */
+@media (max-width: 768px) {
+
+    .footer {
+        padding: 2rem 1rem;
+    }
+
+    .footer .contenedor-interno {
+        grid-template-columns: 1fr; /*EN MOVIL UNA SOLA COLUMNA*/
+        gap: 2rem;
+    }
+
+    /* formulario que ocupa todo el ancho en movil */
+    .formulario-contacto input,
+    .formulario-contacto textarea,
+    .formulario-contacto button {
+        width: 100%;
+    }
+
+    /* redes sociales centradas que sigue apilando */
+    .redes-sociales-footer {
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    /* textos centrados */
+    .footer-informativo {
+        text-align: center;
+    }
+
+    .footer-informativo i {
+        display: inline-block;
+    }
+}
+
+.navbar .nav-link{
+    color: var(--color-secundario-fondos);
+    padding: 0.5rem 0.8rem;
+    transition: var(--transicion-animacion-btn);
+    border-radius: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+.navbar .nav-link:hover{
+    background-color: var(--color-animacionhover-btn);
+    color: var(--color-texto-enfondo);
+    border: 5px;
+
+}
+
+.navbar .nav-link .active{
+    background-color: var(--color-animacionhover-btn);
+    color: var(--color-texto-enfondo);
+}
+
